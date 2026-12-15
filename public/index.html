@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c2049">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="给朋友挂一颗许愿球，在雪夜里一起点亮我们的圣诞树。">
+  <meta property="og:title" content="我们的圣诞树">
+  <meta property="og:description" content="来挂一颗许愿球，给明年的我们留一张照片。">
+  <meta property="og:image" content="static/img/valley.webp">
+  <title>我们的圣诞树 · 2026</title>
+  <link rel="icon" href="static/img/star.webp">
+  <link rel="stylesheet" href="static/style.css?v=5">
+  <link rel="modulepreload" href="static/tree.js?v=4">
+  <link rel="modulepreload" href="static/atmosphere.js?v=3">
+  <script type="module" src="static/app.js?v=5"></script>
+</head>
+<body>
+  <a class="skip" href="#write">去挂许愿球</a>
+  <main class="scene">
+    <picture class="valley" aria-hidden="true">
+      <source media="(max-aspect-ratio: 9/10)" srcset="static/img/portrait.webp?v=2">
+      <img src="static/img/valley.webp?v=2" alt="" fetchpriority="high">
+    </picture>
+    <header class="toolbar">
+      <button type="button" class="frost countdown" id="calendar" aria-label="圣诞倒计时和玩法">
+        <svg class="icon" aria-hidden="true"><use href="static/icons.svg#calendar-blank"/></svg>
+        <span id="days">圣诞日历</span>
+      </button>
+      <div class="tools">
+        <button class="frost music" id="music" aria-label="音乐与音效" aria-pressed="true" title="音乐与音效">
+          <svg class="icon" aria-hidden="true"><use href="static/icons.svg#music-notes"/></svg>
+        </button>
+        <button class="frost" id="share" aria-label="邀请朋友" title="邀请朋友">
+          <svg class="icon" aria-hidden="true"><use href="static/icons.svg#share-network"/></svg>
+        </button>
+        <button class="frost" id="profile" aria-label="我的身份" title="我的身份">
+          <svg class="icon" aria-hidden="true"><use href="static/icons.svg#user"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="greeting">
+      <h1><img src="static/img/title.webp?v=2" width="1000" height="223" alt="我们的圣诞树" fetchpriority="high"></h1>
+      <p class="summary"><span id="summary">和朋友一起，点亮这个圣诞夜</span></p>
+    </div>
+    <div class="grove">
+      <div class="forest" aria-hidden="true"></div>
+      <div class="tree" id="tree">
+        <img class="fir" src="static/img/fir.webp?v=2" alt="雪地里挂着暖黄灯串的圣诞树" fetchpriority="high">
+        <button id="approach" aria-label="走近圣诞树" title="走近圣诞树"></button>
+        <div class="festoon" aria-hidden="true"></div>
+        <div id="lights" aria-hidden="true"></div>
+        <button id="topper" aria-label="查看树顶星光名单" title="星光名单"></button>
+        <div id="balls"></div>
+        <div id="prints"></div>
+      </div>
+      <button class="prop post" id="mail" aria-label="打开圣诞信箱，读一封祝福">
+        <img src="static/img/post.webp?v=2" width="220" height="297" alt="">
+      </button>
+      <button class="prop snowman" id="snowman" aria-label="听听小雪人想说什么">
+        <img src="static/img/snowman.webp?v=2" width="320" height="354" alt="">
+      </button>
+    </div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <button class="frost pill" id="explore"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>走近看看</button>
+    <div class="explore-bar" id="exploreBar" data-camera-ui hidden>
+      <button class="frost pill" id="leaveTree"><svg class="icon" aria-hidden="true"><use href="static/icons.svg#arrow-left"/></svg>返回雪地</button>
+      <button class="frost pill" id="locateMine" hidden>找我的挂饰</button>
+    </div>
+    <nav class="explore-dock" id="exploreDock" data-camera-ui aria-label="近看圣诞树" hidden>
+      <div class="scale-keys">
+        <button id="zoomOut" aria-label="缩小">−</button>
+        <output id="zoomLevel" aria-label="缩放倍数"></output>
+        <button id="zoomIn" aria-label="放大">+</button>
+      </div>
+      <button id="nearWall">祝福墙</button>
+      <button id="nearWrite">挂祝福</button>
+    </nav>
+    <nav class="dock" aria-label="树下活动">
+      <button class="chapter" id="wall"><img src="static/img/letter.webp" alt="">祝福墙</button>
+      <button class="chapter" id="cabin"><img src="static/img/cabin.webp" alt="">精灵小屋</button>
+      <button class="ribbon" id="write"><svg class="icon" aria-hidden="true"><use href="static/icons.svg#sparkle-fill"/></svg>点亮我的星光<svg class="icon" aria-hidden="true"><use href="static/icons.svg#sparkle-fill"/></svg></button>
+      <button class="chapter" id="album"><img src="static/img/album.webp" alt="">树下回忆</button>
+      <button class="chapter" id="roll"><img src="static/img/star.webp" alt="">星光名单</button>
+    </nav>
+    <div id="notice" role="status"></div>
+    <noscript>请在浏览器开启 JavaScript，才能和大家一起点亮圣诞树。</noscript>
+  </main>
+  <dialog id="sheet" aria-labelledby="heading">
+    <div class="paper">
+      <header class="sheet-head">
+        <button type="button" class="round" id="back" aria-label="返回"><svg class="icon" aria-hidden="true"><use href="static/icons.svg#arrow-left"/></svg></button>
+        <h2 id="heading" tabindex="-1"></h2>
+        <button type="button" class="round" id="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="static/icons.svg#x"/></svg></button>
+      </header>
+      <div id="panel"></div>
+      <p id="error" role="alert"></p>
+    </div>
+  </dialog>
+</body>
+</html>

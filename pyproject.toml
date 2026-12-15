@@ -1,0 +1,22 @@
+[project]
+name = "our-christmas-tree"
+version = "0.1.0"
+description = "《我们的圣诞树》后端：祝福球、照片墙、秘密守护精灵与璀璨终局"
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.1",
+    "pillow>=11.0",
+    "gunicorn>=23.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,22 @@
+[Unit]
+Description=Friends Christmas tree
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=christmas
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/opt/christmas
+EnvironmentFile=/etc/christmas.env
+Environment=TREE_DATA=/var/lib/christmas TREE_SECURE=1 TREE_PREFIX=/christmas/ PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/christmas/.venv/bin/gunicorn --bind 172.19.0.1:8425 --workers 1 --threads 4 --worker-tmp-dir /dev/shm app:create_app()
+Restart=on-failure
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
